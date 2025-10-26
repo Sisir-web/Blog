@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="text-center mb-4">💀 All Blog Posts 💀</h2>
+
+<div class="row">
+  {% for blog in blogs %}
+    <div class="col-md-4 mb-4">
+      <div class="card p-3 h-100 shadow-lg">
+        {% if blog.image %}
+          <img src="{{ blog.image.url }}" class="card-img-top rounded" alt="Blog Image" style="max-height: 250px; object-fit: cover;">
+        {% endif %}
+        <div class="card-body">
+          <h4 class="card-title">{{ blog.title }}</h4>
+          <p class="card-text">{{ blog.post|truncatewords:20 }}</p>
+        </div>
+        <div class="text-center mb-3">
+          <a href="{% url 'update_post' blog.id %}" class="btn btn-sm btn-custom me-2">Edit</a>
+          <a href="{% url 'comment_post' blog.id %}" class="btn btn-sm btn-custom me-2">Comment</a>
+
+          <form action="{% url 'delete_post' blog.id %}" method="POST" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <p class="text-center">No blogs yet. Create your first one!</p>
+  {% endfor %}
+</div>
+{% endblock %}
